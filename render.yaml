@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: tab-backend
+    env: node
+    branch: main
+    rootdir: backend-tab
+    buildcommands: npm install
+    startcommand: npm run start
+    enVars:
+      - key: PORT
+      - value: "5002"
+      - key: MONGODB_URI
+        sync: false
+      - key: EMAIL_USER
+        sync: false
+      - key: EMAIL_PASS
+        sync: false
+      - key: FRONT_URL
+        sync: false
+        value: http://testingfrontend-6xbm.onrender.com
